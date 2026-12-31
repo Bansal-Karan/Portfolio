@@ -1,4 +1,5 @@
 import Project from "./Project.jsx"
+import { motion } from "framer-motion";
 const projects = [
     {
         title: "Team Task Manager",
@@ -39,18 +40,29 @@ const projects = [
 ]
 const Projects = () => {
     return (
-        <div className='min-h-screen flex flex-col justify-center items-center sm:mt-30 mt-25 gap-10 pb-20'>
-            <div className='flex flex-col gap-4 text-center w-full'>
-                <h1 className="text-3xl sm:text-4xl font-bold">My Recent <span className='text-purple-500'>Work</span></h1>
-                <p className="text-base sm:text-lg font-semibold text-slate-200">Here are few projects i've worked on recently.</p>
-            </div>
-
-            <div>
-                <div className='grid  lg:grid-cols-3 sm:grid-cols-2 gap-10 sm:px-20 px-10'>
-                    {projects.map((project, index) => <Project key={index} {...project} />)}
-                </div>
-            </div>
-        </div>
+        <main className='projects-page page-shell'>
+            <motion.div
+                className='section-heading'
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55 }}
+            >
+                <span className="eyebrow">Portfolio</span>
+                <h1>Featured <em>Projects</em></h1>
+                <p>A selection of products and experiments that showcase my craft.</p>
+            </motion.div>
+            <motion.div
+                className='projects-grid'
+                initial="hidden"
+                animate="visible"
+                variants={{
+                    hidden: {},
+                    visible: { transition: { staggerChildren: 0.09, delayChildren: 0.12 } }
+                }}
+            >
+                {projects.map(project => <Project key={project.title} {...project} />)}
+            </motion.div>
+        </main>
     )
 }
 

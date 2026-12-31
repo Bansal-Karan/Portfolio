@@ -1,51 +1,36 @@
 import './App.css'
-import Home from './components/Home.jsx'
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
-import About from './components/About.jsx';
-import Projects from './components/Projects.jsx';
+import { lazy, Suspense } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import { div } from 'framer-motion/client';
+
+const Home = lazy(() => import('./components/Home.jsx'));
+const About = lazy(() => import('./components/About.jsx'));
+const Projects = lazy(() => import('./components/Projects.jsx'));
+
+const PageLoader = () => (
+  <div className="route-loading" role="status" aria-live="polite">
+    <span className="route-loader" />
+    <span>Loading page...</span>
+  </div>
+);
+
+const PageLayout = ({ children }) => (
+  <>
+    <Navbar />
+    <Suspense fallback={<PageLoader />}>{children}</Suspense>
+    <Footer />
+  </>
+);
 
 function App() {
-
   const router = createBrowserRouter([
-    { 
-      path: "/", 
-      element: (<div>
-        <Navbar/>
-        <Home />
-        <Footer/>
-      </div>)
-    },
-    {
-      path: "/about", 
-      element: (
-        <div>
-          <Navbar/>
-          <About/>
-          <Footer/>
-        </div>
-      )
-    },
-    {
-      path: "/projects", 
-      element: (
-        <div>
-          <Navbar/>
-          <Projects />
-          <Footer/>
-        </div>
-      )
-    }
+    { path: "/", element: <PageLayout><Home /></PageLayout> },
+    { path: "/about", element: <PageLayout><About /></PageLayout> },
+    { path: "/projects", element: <PageLayout><Projects /></PageLayout> }
   ]);
-  
 
-  return (
-  <div>
-    <RouterProvider router={router} />
-  </div>
-  )
+  return <RouterProvider router={router} />;
 }
 
 export default App

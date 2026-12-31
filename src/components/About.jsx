@@ -1,4 +1,5 @@
 import React from 'react'
+import { motion } from "framer-motion";
 import { FaRegHandPointRight } from "react-icons/fa";
 import {
   SiCplusplus, SiJavascript, SiNodedotjs, SiReact,
@@ -38,11 +39,11 @@ const tools = [
 
 const purpleTheme = {
   light: [
-    "#d1cbcb", // empty
-    "#8B5CF6", // level1
-    "#7C3AED", // level2
-    "#6D28D9", // level3
-    "#5B21B6", // level4
+    "#d1cbcb",
+    "#8B5CF6",
+    "#7C3AED",
+    "#6D28D9",
+    "#5B21B6",
   ],
   dark: [
     "#d1cbcb",
@@ -55,86 +56,95 @@ const purpleTheme = {
 
 const About = () => {
   return (
-    <section className='min-h-screen flex flex-col justify-center pb-20'>
-      <div className='flex items-center min-h-screen justify-center w-full'>
-        <div className='max-sm:my-40 sm:px-20 px-6 grid sm:grid-cols-2 gap-10 sm:gap-20 md:gap-30 lg:gap-40'>
-          <div className='flex flex-col justify-center gap-4'>
-            <h1>Know Who <span className='text-purple-500 font-bold'>I'M </span></h1>
-            <p className="text-base sm:text-lg">Hi Everyone, I am <span className='text-purple-500 font-bold'>Karan Bansal</span> from <span className='text-purple-500 font-bold'>Samana, Punjab. </span>
-              Currently i am persuing bachlors of technology in <span className='text-purple-500 font-bold'>Computer Science Engineering</span> from Chandigarh Engineering College Landran, Mohali.
-            </p>
-            <br />
-            Apart from coding, some other activities that I love to do!
-            <p className="flex items-center gap-2">
-              <FaRegHandPointRight className="text-2xl" />
-              Playing Games
-            </p>
-            <p className="flex items-center gap-2">
-              <FaRegHandPointRight className="text-2xl" />
-              Reading Books
-            </p>
-            <p className="flex items-center gap-2">
-              <FaRegHandPointRight className="text-2xl" />
-              Riding Bikes
-            </p>
-            <p className="flex items-center gap-2">
-              <FaRegHandPointRight className="text-2xl" />
-              Listening Music
-            </p>
-          </div>
-          <div className='flex items-center justify-end'>
-            <img
-              src="/about.aee0f771fbfc1e7b8fa8.png"
-              alt="Developer at desk"
-              className="sm:w-[400px] w-[300px]"
-            />
+    <main className='about-page page-shell'>
+      <motion.section
+        className='about-hero'
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65 }}
+      >
+        <div className='about-copy'>
+          <span className="eyebrow">Get to know me</span>
+          <h1>About <em>Me</em></h1>
+          <p>Hi Everyone, I am <span className='text-purple-500 font-bold'>Karan Bansal</span> from <span className='text-purple-500 font-bold'>Samana, Punjab. </span>
+            Currently i am persuing bachlors of technology in <span className='text-purple-500 font-bold'>Computer Science Engineering</span> from Chandigarh Engineering College Landran, Mohali.
+          </p>
+          <h2>Beyond the code</h2>
+          <div className="interests">
+            <p><FaRegHandPointRight /> Playing Games</p>
+            <p><FaRegHandPointRight /> Reading Books</p>
+            <p><FaRegHandPointRight /> Riding Bikes</p>
+            <p><FaRegHandPointRight /> Listening Music</p>
           </div>
         </div>
-      </div>
+        <div className='about-image'>
+          <div className="about-image-glow" />
+          <img src="/about.aee0f771fbfc1e7b8fa8.png" alt="Illustration of Karan" loading="lazy" decoding="async" />
+        </div>
+      </motion.section>
 
-      <div>
-        <div className='justify-center text-center'>
-          <h1 className="text-3xl sm:text-4xl">Porfessional <span className='text-purple-500'>Skillset</span></h1>
-          <div>
-            <div className="grid lg:px-40 sm:px-20 px-10 my-20 lg:grid-cols-4 md:grid-cols-3 grid-cols-2 sm:grid-cols-2 gap-6 text-white text-5xl">
-              {skills.map((Skill, index) => (<div key={index} className="flex justify-center items-center border py-10 rounded-md shadow-md hover:shadow-purple-500/50 transition duration-300">
-                <Skill className="text-5xl text-white" />
-              </div>))}
+      <motion.section
+        className="skills-section"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <div className='section-heading centered'>
+          <span className="eyebrow">My stack</span>
+          <h2>Professional <em>Skillset</em></h2>
+        </div>
+        <div className="skill-grid">
+          {skills.map((Skill, index) => (
+            <div key={index} className="flex justify-center items-center border py-10 rounded-md shadow-md hover:shadow-purple-500/50 transition duration-300">
+              <Skill className="text-5xl text-white" />
             </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </motion.section>
 
-      <div>
-        <div className='justify-center text-center'>
-          <h1 className="text-3xl sm:text-4xl"><span className='text-purple-500'>Tools</span> I Use</h1>
-          <div>
-            <div className="grid lg:px-40 sm:px-20 px-10 my-20 lg:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-6 text-white text-5xl">
-              {tools.map((Tool, index) => (<div key={index} className="flex justify-center items-center border py-10 rounded-md shadow-md hover:shadow-purple-500/50 transition duration-300">
-                <Tool className="text-5xl text-white" />
-              </div>))}
+      <motion.section
+        className="skills-section"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <div className='section-heading centered'>
+          <span className="eyebrow">Daily drivers</span>
+          <h2><em>Tools</em> I Use</h2>
+        </div>
+        <div className="skill-grid tools-grid">
+          {tools.map((Tool, index) => (
+            <div key={index} className="skill-card">
+              <Tool />
             </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </motion.section>
 
-      <div className='flex flex-col px-5'>
-        <div className="text-center my-20">
-          <h1 className="text-3xl sm:text-4xl">
-            Days I <span className="text-purple-500">Code</span>
-          </h1>
-          <div className="flex justify-center mt-10 px-10">
-            <GitHubCalendar
-              username="Bansal-Karan"
-              blockSize={15}
-              blockMargin={5}
-              fontSize={16}
-              theme={purpleTheme}
-            />
-          </div>
+      <motion.section
+        className="calendar-section"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <div className='section-heading centered'>
+          <span className="eyebrow">Consistency</span>
+          <h2>Days I <em>Code</em></h2>
         </div>
-      </div>
-    </section>
+        <div className="calendar-wrap">
+          <GitHubCalendar
+            username="Bansal-Karan"
+            blockSize={13}
+            blockMargin={4}
+            fontSize={13}
+            theme={purpleTheme}
+          />
+        </div>
+      </motion.section>
+    </main>
   )
 }
 

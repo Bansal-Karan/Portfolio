@@ -1,27 +1,31 @@
-import React from 'react'
 import { BsGithub } from 'react-icons/bs'
+import { FiArrowUpRight } from 'react-icons/fi'
+import { motion } from "framer-motion";
 
 const Project = ({ title, description, imageSrc, gitLink }) => {
     return (
-        <div>
-            <div className="flex flex-col items-center border border-slate-700/40 h-full rounded-xl z-50 shadow-md hover:shadow-purple-500 transition duration-300">
-                <div className='h-50 rounded-t-xl w-full'>
-                    <img className='w-full rounded-t-xl h-full object-cover' src={imageSrc} alt="" />
-                </div>
-                <div className="flex-1 rounded-b-xl">
-                    <div className="flex justify-between flex-col h-full w-full py-4 gap-5 bg-gradient-to-br px-5 rounded-b-xl from-slate-800/45 to-black/30">
-                        <div className='text-center   gap-5 flex flex-col'>
-                            <span className='font-bold text-xl sm:text-2xl bg-clip-text text-transparent bg-gradient-to-br from-slate-300 '>{title}</span>
-                            <p className='text-slate-300 font-semibold text-sm sm:text-base'>{description}</p>
-                        </div>
-
-                        <div className='flex justify-center '>
-                            <a href={gitLink} className='flex justify-center items-center gap-2 hover:!text-purple-500 cursor-pointer'><BsGithub />GitHub</a>
-                        </div>
-                    </div>
-                </div>
+        <motion.article
+            className="project-card"
+            variants={{
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0 }
+            }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+        >
+            <div className='project-image'>
+                <img src={imageSrc} alt={`${title} preview`} loading="lazy" decoding="async" />
+                <a href={gitLink} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} on GitHub`}>
+                    <FiArrowUpRight />
+                </a>
             </div>
-        </div>
+            <div className="project-content">
+                <h2>{title}</h2>
+                <p>{description}</p>
+                <a href={gitLink} target="_blank" rel="noopener noreferrer" className="project-link">
+                    <BsGithub /> View repository
+                </a>
+            </div>
+        </motion.article>
     )
 }
 

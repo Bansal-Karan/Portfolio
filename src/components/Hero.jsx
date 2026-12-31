@@ -1,110 +1,69 @@
-import react from "react";
 import { motion } from "framer-motion";
 import { TypeAnimation } from 'react-type-animation';
-import { FaGithub, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaInstagram, FaArrowDown } from "react-icons/fa";
+import { FiDownload } from "react-icons/fi";
+import { NavLink } from "react-router-dom";
 
 function Hero() {
     return (
-        <section className="min-h-screen flex flex-col justify-center pb-20">
-            <div className="flex items-center min-h-screen justify-center w-full">
-                <div className="max-sm:my-20 mx-auto max-w-7xl px-6 sm:px-10 grid gap-10 sm:grid-cols-2 sm:items-center">
-                    <div className="flex flex-col justify-center gap-4 sm:max-w-xl">
-                        <h1 className="text-3xl sm:text-4xl">
-                            Hi There!{" "}
-                            <motion.span
-                                className="inline-block"
-                                animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
-                                transition={{ duration: 2, repeat: Infinity }}
-                            >
-                                👋🏻
-                            </motion.span>
-                        </h1>
-                        <h2 className="text-4xl sm:text-5xl leading-tight">
-                            I'M <span className="text-purple-500 font-bold">KARAN BANSAL</span>
-                        </h2>
-
-                        <TypeAnimation
-                            sequence={[
-                                "MERN Stack Developer", 3000,
-                                "Software Developer", 3000,
-                                "Full Stack Engineer", 3000,
-                            ]}
-                            wrapper="span"
-                            speed={70}
-                            repeat={Infinity}
-                            className="text-xl sm:text-2xl text-purple-400"
-                        />
-                    </div>
-
-                    <div className="flex items-center justify-center sm:justify-end">
-                        <img
-                            src="/undraw_programming_65t2.svg"
-                            alt="Developer at desk"
-                            className="w-full max-w-[400px]"
-                        />
-                    </div>
-                </div>
-            </div>
-
-            <div className="flex items-center justify-between sm:flex-row flex-col sm:px-20 px-6">
-                <div className="font-serif">
-                    <h1 className="text-3xl sm:text-4xl ">
-                        LET ME <span className="text-purple-500"> INTRODUCE </span> MY SELF
-                    </h1>
-                    <p className="text-base sm:text-lg mt-4 text-justify sm:w-3/5">
-                        I fell in love with programming and I have at least learnt
-                        something, I think… 🤷‍♂️
-                        <br /><br />
-                        I am fluent in classics like <span className="text-purple-500 font-bold italic">C, C++, Python and PHP</span>.
-                        <br /><br />
-                        My field of Interest's are building new &nbsp;
-                        <span className="text-purple-500 font-bold italic">Web Technologies and Products</span> and also in areas related to{" "}
-                        <span className="text-purple-500 font-bold italic">Deep Learning and Natural Launguage Processing.</span>
-                        <br /><br />
-                        Whenever possible, I also apply my passion for developing products
-                        with
-                        Modern Javascript Library and Frameworks like 
-                        <span className="text-purple-500 font-bold italic"> React.js</span>
+        <section className="hero-section">
+            <div className="hero-grid page-shell">
+                <motion.div
+                    className="hero-copy"
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7 }}
+                >
+                    <div className="availability"><span /> Available for opportunities</div>
+                    <p className="hero-kicker">
+                        Hello{" "}
+                        <motion.span animate={{ rotate: [0, 14, -8, 14, 0] }} transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 2 }}>
+                            👋
+                        </motion.span>
                     </p>
-                </div>
-                <div>
-                    <div className="mt-10 flex items-center justify-center">
-                        <img
-                            src="/undraw_developer-avatar_f6ac.svg"
-                            alt="Developer at desk"
-                            className="sm:w-[400px] w-[300px]"
+                    <h1>I’m <span>Karan Bansal.</span></h1>
+                    <div className="hero-role">
+                        <span>Building as a</span>
+                        <TypeAnimation
+                            sequence={["MERN Developer", 2200, "Software Developer", 2200, "Full Stack Engineer", 2200]}
+                            wrapper="strong"
+                            speed={60}
+                            repeat={Infinity}
                         />
                     </div>
-                </div>
-            </div>
+                    <p className="hero-summary">
+                        I design and build thoughtful digital experiences, scalable web applications,
+                        and intelligent solutions that turn complex problems into simple products.
+                    </p>
+                    <div className="hero-actions">
+                        <NavLink to="/projects" className="button button-primary">Explore my work <FaArrowDown /></NavLink>
+                        <a href="/Resume.pdf?v=2" target="_blank" rel="noopener noreferrer" className="button button-secondary">
+                            <FiDownload /> Download CV
+                        </a>
+                    </div>
+                    <div className="hero-socials">
+                        <span>Find me online</span>
+                        <a href="https://github.com/Bansal-Karan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+                        <a href="https://www.linkedin.com/in/karan-bansal-136452292" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a>
+                        <a href="https://www.instagram.com/karan_bansal_946?igsh=dWkyaWx6MXgwMWI1" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+                    </div>
+                </motion.div>
 
-            <div className="text-center mt-20">
-                <h1>FIND ME ON</h1>
-                <p>Feel free to <span className="text-purple-500 font-bold">connect</span> with me</p>
-                <ul className='flex gap-8 justify-center mt-4'>
-                    <li>
-                        <a href="https://github.com/Bansal-Karan" target="_blank" rel="noopener noreferrer">
-                            <FaGithub size={40} />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
-                            <FaTwitter size={40} />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/in/karan-bansal-136452292" target="_blank" rel="noopener noreferrer">
-                            <FaLinkedin size={40} />
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/karan_bansal_946?igsh=dWkyaWx6MXgwMWI1" target="_blank" rel="noopener noreferrer">
-                            <FaInstagram size={40} />
-                        </a>
-                    </li>
-                </ul>
+                <motion.div
+                    className="hero-visual"
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: 0.15 }}
+                >
+                    <div className="hero-orbit orbit-one" />
+                    <div className="hero-orbit orbit-two" />
+                    <div className="hero-image-wrap">
+                        <img src="/undraw_programming_65t2.svg" alt="Developer working on a computer" />
+                    </div>
+                    <div className="floating-card card-code"><span>&lt;/&gt;</span><div><strong>Clean code</strong><small>Built with purpose</small></div></div>
+                    <div className="floating-card card-stack"><strong>10+</strong><small>Tech tools</small></div>
+                </motion.div>
             </div>
-
         </section>
     );
 }
