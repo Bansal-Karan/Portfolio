@@ -21,7 +21,7 @@ function Hero() {
                             👋
                         </motion.span>
                     </p>
-                    <h1>I’m <span>Karan Bansal.</span></h1>
+                    <h1>I’m <span>Karan Bansal</span></h1>
                     <div className="hero-role">
                         <span>Building as a</span>
                         <TypeAnimation
